@@ -1199,7 +1199,16 @@ fn asked(o: Outcome, who: Who) -> String {
         Outcome::Missing if who == Who::Muse => tr("Muse Code was not found on this computer"),
         Outcome::Missing => tr("Codex was not found on this computer"),
         Outcome::Old => tr("Your Claude Code is too old for this. Please update it"),
-        Outcome::Silent => return tr("{} did not answer. Smooth will try again").replace("{}", match who { Who::Claude => "Claude Code", Who::Codex => "Codex", Who::Muse => "Muse Code" }),
+        Outcome::Silent => {
+            return tr("{} did not answer. Smooth will try again").replace(
+                "{}",
+                match who {
+                    Who::Claude => "Claude Code",
+                    Who::Codex => "Codex",
+                    Who::Muse => "Muse Code",
+                },
+            )
+        }
         Outcome::Nothing => tr("It named no limits. Is it up to date and signed in with a plan?"),
         Outcome::Spent => tr("Stopped until Smooth restarts, as asking was not free"),
     }

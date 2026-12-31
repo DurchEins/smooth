@@ -584,11 +584,7 @@ pub fn limits(link: &Link, cfg: &Ai, by: Audience) {
     thread("limits", move || {
         let Some((all, found)) = read_limits(&cfg) else { return };
         let seen = |id: &str| all.iter().find(|p| p.id == id).map(|p| p.seen);
-        let asks = [
-            (Who::Claude, cfg.claude && cfg.ask_claude, seen("claude")),
-            (Who::Codex, cfg.codex && cfg.ask_codex, seen("codex")),
-            (Who::Muse, cfg.muse && cfg.ask_muse, seen("muse")),
-        ];
+        let asks = [(Who::Claude, cfg.claude && cfg.ask_claude, seen("claude")), (Who::Codex, cfg.codex && cfg.ask_codex, seen("codex")), (Who::Muse, cfg.muse && cfg.ask_muse, seen("muse"))];
         // Nobody waits for the answers.
         link.send(Msg::Limits(all, found));
         let mut new = false;

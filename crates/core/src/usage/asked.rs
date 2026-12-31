@@ -201,7 +201,8 @@ mod tests {
 
     #[test]
     fn reads_what_muse_code_answers() {
-        let told = r#"{"schemaVersion":1,"allowance":{"tier":"Muse Code Power Usage","window":{"usedPercent":12,"resetsAtMs":700000},"weekly":{"usedPercent":3.5,"resetsAtMs":900000000},"asOfMs":600000}}"#;
+        let told =
+            r#"{"schemaVersion":1,"allowance":{"tier":"Muse Code Power Usage","window":{"usedPercent":12,"resetsAtMs":700000},"weekly":{"usedPercent":3.5,"resetsAtMs":900000000},"asOfMs":600000}}"#;
         let Report::Limits(p) = muse_report(told, 900) else { panic!() };
         assert_eq!((p.id.as_str(), p.name.as_str(), p.maker.as_str(), p.seen), ("muse", "Muse Code", "Muse", 600));
         assert_eq!(p.windows, [win(12.0, 700, 5 * 3600), win(3.5, 900000, 7 * DAY)]);
